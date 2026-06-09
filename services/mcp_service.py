@@ -9,20 +9,20 @@ logger = logging.getLogger(__name__)
 # Manages the lifecycle of connections to external services via the Model Context Protocol (MCP).
 class MCPServiceManager:
     def __init__(self):
-        # Instantiates the multi-server connection manager for MCP discovery
-        self.client = MultiServerMCPClient()
+        # Pass server definitions directly into the constructor dictionary mapping
+        self.client = MultiServerMCPClient(connections=settings.mcp_config)
         self._tools = []
 
-    async def initiallize_tools(self):
+    async def initialize_tools(self):
         """Discovers and caches tools from Java MCP server."""
         try:
             logger.info("Connecting to Java API Gateway...")
             # Points directly to our Java Gateway routing layer which transparently maps to port 8081
-            await self.client.connect_to_server(
-                "credit-client",
-                url = settings.MCP_CREDIT_SERVICE_URL,
-                transport="http"
-            )
+            # await self.client.connect_to_server(
+            #     "credit-client",
+            #     url = settings.MCP_CREDIT_SERVICE_URL,
+            #     transport="http"
+            # )
             # Automatically extracts all Java methods annotated with @McpTool as clean objects
             self._tools = await self.client.get_tools()
             logger.info(f"Discovered {len(self._tools)} tools from Credit Microservice.")
