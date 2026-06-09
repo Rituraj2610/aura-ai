@@ -9,6 +9,7 @@ from state.agent_state import AgentState
 
 logger = logging.getLogger(__name__)
 
+# The dedicated worker node executing financial ratio analysis
 async def financial_analyzer_node(state: AgentState) -> dict:
     """Executes financial ratio analysis using LLM + Discovered tools"""
     logger.info("[Node: Financial Analyzer]: processing...")
@@ -16,6 +17,8 @@ async def financial_analyzer_node(state: AgentState) -> dict:
     tools = mcp_manager.get_tools()
     model = get_llm().bind_tools(tools)
 
+    # Feeds the current conversation state messages directly into the model
     response = await model.ainvoke(state["messages"])
 
+    # Returns the update instructions to push back into the central state machine
     return {"messages": [response]}
