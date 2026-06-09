@@ -6,6 +6,7 @@ from config.settings import settings
 
 logger = logging.getLogger(__name__)
 
+# Manages the lifecycle of connections to external services via the Model Context Protocol (MCP).
 class MCPServiceManager:
     def __init__(self):
         # Instantiates the multi-server connection manager for MCP discovery
