@@ -1,0 +1,9 @@
+# Core framework for building stateful, multi-agent workflows
+langgraph
+# Integration adapter to convert Model Context Protocol (MCP) servers into LangChain tools
+langchain-mcp-adapters
+# Official client implementation for handling MCP transport protocols
+mcp
+# Utility tool to automatically load localized environmental variables from a .env file
+python-dotenv
+langchain-groq
